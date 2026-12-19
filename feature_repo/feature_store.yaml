@@ -1,0 +1,14 @@
+project: credit_scoring
+registry: s3://ml-features/registry.db
+provider: aws
+offline_store:
+  type: athena
+  region: us-east-1
+  database: features
+  data_source: AwsDataCatalog
+  workgroup: feast
+  s3_staging_location: s3://ml-features/athena-staging/
+online_store:
+  type: redis
+  connection_string: "${REDIS_ENDPOINT}:6379,ssl=true"
+entity_key_serialization_version: 2
